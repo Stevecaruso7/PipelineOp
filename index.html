@@ -1,0 +1,620 @@
+<title>PipelineOp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<style>
+/* Layout: single-column editorial flow, generous whitespace, blue accent pops for energy */
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --fg-muted: #555555;
+  --fg-light: #888888;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff4ff;
+  --surface: #f5f6f8;
+  --border: #e4e5e8;
+  --card-bg: #ffffff;
+  --logo-filter: none;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1012;
+    --fg: #e8e8ea;
+    --fg-muted: #a0a0a5;
+    --fg-light: #6b6b70;
+    --accent: #5b8def;
+    --accent-hover: #7ba4f7;
+    --accent-light: #1a2236;
+    --surface: #18191d;
+    --border: #28292e;
+    --card-bg: #18191d;
+    --logo-filter: brightness(0) invert(1) opacity(0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1012;
+  --fg: #e8e8ea;
+  --fg-muted: #a0a0a5;
+  --fg-light: #6b6b70;
+  --accent: #5b8def;
+  --accent-hover: #7ba4f7;
+  --accent-light: #1a2236;
+  --surface: #18191d;
+  --border: #28292e;
+  --card-bg: #18191d;
+  --logo-filter: brightness(0) invert(1) opacity(0.5);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+* { box-sizing: border-box; }
+
+.wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ---- HERO ---- */
+.hero {
+  padding: 5rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-text { flex: 1; min-width: 0; }
+
+.hero-photo {
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 6px var(--accent-light);
+}
+
+@media (max-width: 600px) {
+  .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; }
+  .hero-photo { width: 120px; height: 120px; }
+}
+
+.hero-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0 0 1rem;
+  color: var(--fg);
+}
+
+.hero .subtitle {
+  font-size: 1.125rem;
+  color: var(--fg-muted);
+  max-width: 560px;
+  margin: 0;
+}
+
+.hero-cta {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-cta a {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--surface); }
+
+/* ---- LOGO BAR ---- */
+.logo-bar {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.logo-bar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-light);
+  margin-bottom: 1.5rem;
+}
+
+.logo-track-container {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.logo-track {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  animation: scroll-logos 30s linear infinite;
+  width: max-content;
+}
+
+.logo-track .logo-item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 44px;
+}
+
+.logo-track .logo-item img {
+  height: 40px;
+  width: auto;
+  filter: var(--logo-filter);
+  opacity: 0.6;
+}
+
+.logo-track .logo-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--fg-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@keyframes scroll-logos {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---- SECTIONS ---- */
+section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 0 0 1rem;
+}
+
+.section-desc {
+  color: var(--fg-muted);
+  max-width: 560px;
+  margin: 0 0 2.5rem;
+}
+
+/* ---- SERVICES ---- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.service-item {
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.service-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.service-item h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+.service-item p {
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---- STATS ---- */
+.stats-section {
+  background: var(--accent);
+  margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-block: 3.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border-bottom: none;
+}
+
+.stats-section .section-label { color: rgba(255,255,255,0.7); }
+.stats-section .section-title { color: #fff; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 2rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.stat-item { text-align: left; }
+
+.stat-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.75);
+  margin-top: 0.35rem;
+}
+
+/* ---- CASE STUDIES ---- */
+.case-studies {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.case-card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 2rem;
+  border-left: 4px solid var(--accent);
+  transition: transform 0.15s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-2px);
+}
+
+.case-card-company {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.case-card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+}
+
+.case-card p {
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.25rem;
+  line-height: 1.6;
+}
+
+.case-card-result {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--fg);
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---- TOOLS ---- */
+.tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tool-tag {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+/* ---- CONTACT ---- */
+.contact-section {
+  padding: 4rem 0 5rem;
+}
+
+.contact-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.contact-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.contact-links a:hover {
+  color: var(--accent-hover);
+}
+
+/* ---- FOOTER ---- */
+footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--fg-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-track { animation: none; }
+}
+</style>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-logo"><img src="logo.svg" alt="PipelineOp" style="height:36px; width:auto;"></div>
+        <h1>Sales development, partnerships, and growth.</h1>
+        <p class="subtitle">I build outbound systems, source partnerships, and generate pipeline for B2B companies. Multi-channel prospecting, creator and newsletter outreach, and SEO.</p>
+        <div class="hero-cta">
+          <a href="mailto:stevecaruso7@gmail.com" class="btn-primary">Get in touch</a>
+          <a href="#work" class="btn-secondary">See my work</a>
+        </div>
+      </div>
+      <img class="hero-photo" src="headshot.jpg" alt="Steve Caruso">
+    </div>
+  </div>
+
+  <!-- LOGO BAR -->
+  <div class="logo-bar">
+    <div class="logo-bar-label">Companies I've worked with</div>
+    <div class="logo-track-container">
+      <div class="logo-track" id="logoTrack">
+        <span class="logo-item"><img src="imf.png" alt="The Influencer Marketing Factory"></span>
+        <span class="logo-item"><img src="valiant.svg" alt="Valiant"></span>
+        <span class="logo-item"><img src="outrank.svg" alt="Outrank"></span>
+        <span class="logo-item"><img src="nousify.png" alt="Nousify"></span>
+        <span class="logo-item"><img src="magellan.png" alt="Magellan AI"></span>
+        <span class="logo-item"><img src="moremeetings.svg" alt="MoreMeetings"></span>
+        <span class="logo-item"><img src="bolis.png" alt="Bolis Media" style="height:48px"></span>
+        <!-- duplicate set for seamless scroll -->
+        <span class="logo-item"><img src="imf.png" alt="The Influencer Marketing Factory"></span>
+        <span class="logo-item"><img src="valiant.svg" alt="Valiant"></span>
+        <span class="logo-item"><img src="outrank.svg" alt="Outrank"></span>
+        <span class="logo-item"><img src="nousify.png" alt="Nousify"></span>
+        <span class="logo-item"><img src="magellan.png" alt="Magellan AI"></span>
+        <span class="logo-item"><img src="moremeetings.svg" alt="MoreMeetings"></span>
+        <span class="logo-item"><img src="bolis.png" alt="Bolis Media" style="height:48px"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section>
+    <div class="section-label">What I Do</div>
+    <h2 class="section-title">Pipeline generation across multiple channels.</h2>
+    <p class="section-desc">I plug into your existing systems (or create them from the ground up), run them well, and improve them. Whether it's outbound prospecting, partnership sourcing, or organic growth.</p>
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-icon">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <h3>Outbound Sales Development</h3>
+        <p>Multi-channel prospecting through cold email, LinkedIn, Instagram, and X. Lead sourcing, list building, sequence writing, discovery calls, and meeting booking.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <h3>Partnerships & Creator Outreach</h3>
+        <p>Sourcing and negotiating partnerships with publishers, creators, and more. Brand and publisher side experience.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </div>
+        <h3>SEO & Organic Growth</h3>
+        <p>Search engine optimization and content-driven growth strategies to build long-term organic pipeline alongside outbound efforts.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- STATS (full-width blue bar) -->
+<div class="stats-section">
+  <div style="max-width:860px; margin:0 auto;">
+    <div class="section-label">Results</div>
+    <h2 class="section-title">Numbers I stand behind.</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">105%</div>
+        <div class="stat-label">Meetings quota attainment</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">77%</div>
+        <div class="stat-label">Discovery-to-proposal rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100x</div>
+        <div class="stat-label">ROI on cold email system built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">11</div>
+        <div class="stat-label">Avg meetings booked per month</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- CASE STUDIES -->
+  <section id="work">
+    <div class="section-label">Case Studies</div>
+    <h2 class="section-title">Work that moved the needle.</h2>
+    <p class="section-desc">A few examples of outbound systems I've built and pipeline I've generated.</p>
+
+    <div class="case-studies">
+
+      <div class="case-card">
+        <div class="case-card-company">Bolis Media</div>
+        <h3>Cold email turnaround from zero to 15 meetings per month</h3>
+        <p>Inherited a cold email operation that was producing zero meetings per month. Rebuilt the entire system from scratch and got it to 12–15 meetings per month consistently.</p>
+        <div class="case-card-result">0 → 12–15 meetings/month</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-company">Valiant</div>
+        <h3>Full-cycle outbound for an AI marketing platform</h3>
+        <p>Led multi-channel outbound sales across cold email, LinkedIn, Instagram, and X, targeting creators and brands in sports betting and trading. Managed a team of 3 in a player-coach role, from prospecting through close.</p>
+        <div class="case-card-result">105% meetings quota · 77% discovery-to-proposal · Helped land ParlayPlay, Bet99, TradeNinja</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-company">The Influencer Marketing Factory</div>
+        <h3>Outbound lead gen for an influencer marketing agency</h3>
+        <p>Ran cold email and LinkedIn outbound targeting B2C brands in food/beverage, fashion, retail, health/beauty, and tech. Pre-qualified leads by targeting recently funded companies, ecom brands actively spending, and brands sponsoring podcasts. Booked meetings with brands including Stocktwits, Mud Wtr, and TradeZero.</p>
+        <div class="case-card-result">11 meetings/month avg over 3 months · 21 leads in month 1 · 3 deals closed</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-company">MoreMeetings</div>
+        <h3>Built a cold email system from scratch</h3>
+        <p>Set up the entire cold email infrastructure including DNS configuration, software setup, email configuration, and sequence drafting. The system has been running and producing results ever since.</p>
+        <div class="case-card-result">100x+ return since 2023</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section>
+    <div class="section-label">Tools</div>
+    <h2 class="section-title">Tech I work with daily.</h2>
+    <div class="tools-list">
+      <span class="tool-tag">Apollo</span>
+      <span class="tool-tag">Prospeo</span>
+      <span class="tool-tag">Clay</span>
+      <span class="tool-tag">Instantly</span>
+      <span class="tool-tag">Smartlead</span>
+      <span class="tool-tag">Lemlist</span>
+      <span class="tool-tag">Airtable</span>
+      <span class="tool-tag">LinkedIn Sales Navigator</span>
+      <span class="tool-tag">HubSpot</span>
+      <span class="tool-tag">Google Workspace</span>
+      <span class="tool-tag">Claude</span>
+      <span class="tool-tag">Nousify</span>
+      <span class="tool-tag">Xreacher</span>
+      <span class="tool-tag">Slack</span>
+      <span class="tool-tag">Google Meet</span>
+      <span class="tool-tag">Zoom</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's talk.</h2>
+    <p class="section-desc">Looking for someone to build your pipeline or run your outbound? I'm available for contract or full-time work.</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/stevecaruso7/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrapper">
+    &copy; 2026 PipelineOp.
+  </div>
+</footer>

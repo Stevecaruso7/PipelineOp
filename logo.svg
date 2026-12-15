@@ -1,0 +1,13 @@
+<svg width="200" height="40" viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pipeline icon: three connected nodes -->
+  <circle cx="8" cy="20" r="4" fill="#2563eb"/>
+  <circle cx="24" cy="12" r="4" fill="#2563eb"/>
+  <circle cx="24" cy="28" r="4" fill="#2563eb"/>
+  <circle cx="40" cy="20" r="4" fill="#2563eb"/>
+  <line x1="11.5" y1="18" x2="20.5" y2="13.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <line x1="11.5" y1="22" x2="20.5" y2="26.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <line x1="27.5" y1="13.5" x2="36.5" y2="18" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <line x1="27.5" y1="26.5" x2="36.5" y2="22" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <!-- Wordmark -->
+  <text x="52" y="27" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="22" fill="#1a1a1a" letter-spacing="-0.5">Pipeline<tspan fill="#2563eb">Op</tspan></text>
+</svg>
